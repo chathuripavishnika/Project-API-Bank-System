@@ -1,0 +1,38 @@
+```css
+body {
+    margin: 0;
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+}
+
+.home-section {
+    background-color: #e3efff;
+    padding: 100px 20px;
+}
+
+.home-section h1 {
+    color: #084298;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.home-section p {
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    min-height: 220px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+footer {
+    margin-top: 60px;
+}
+```
