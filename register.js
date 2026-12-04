@@ -1,5 +1,6 @@
-```javascript
-document.getElementById("registerForm").addEventListener("submit", function(event) {
+const API_URL = "YOUR_MOCKAPI_URL";
+
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
@@ -10,23 +11,50 @@ document.getElementById("registerForm").addEventListener("submit", function(even
     let password = document.getElementById("password").value;
     let confirmPassword = document.getElementById("confirmPassword").value;
 
+    let message = document.getElementById("message");
+
     if (password !== confirmPassword) {
-
-        document.getElementById("message").innerHTML =
-            "Passwords do not match!";
-
+        message.innerHTML = "Passwords do not match!";
+        message.style.color = "red";
         return;
     }
 
     if (password.length < 6) {
-
-        document.getElementById("message").innerHTML =
-            "Password must contain at least 6 characters!";
-
+        message.innerHTML = "Password must contain at least 6 characters!";
+        message.style.color = "red";
         return;
     }
 
-    document.getElementById("message").innerHTML =
-        "Registration validation successful!";
+    try {
+
+        let response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                fullName: fullName,
+                email: email,
+                phone: phone,
+                username: username,
+                password: password
+            })
+        });
+
+        if (response.ok) {
+            message.innerHTML = "Registration Successful!";
+            message.style.color = "green";
+
+            document.getElementById("registerForm").reset();
+
+        } else {
+            message.innerHTML = "Registration Failed!";
+            message.style.color = "red";
+        }
+
+    } catch (error) {
+        message.innerHTML = "API Connection Failed!";
+        message.style.color = "red";
+    }
 
 });
